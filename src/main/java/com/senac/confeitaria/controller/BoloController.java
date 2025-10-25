@@ -19,7 +19,7 @@ public class BoloController {
         this.boloService = boloService;
     }
 
-    @GetMapping("/listarTodos")
+    @GetMapping("/listar")
     public ResponseEntity<List<Bolo>> listarTodos(){
         return ResponseEntity.ok(boloService.listarBolos());
     }

@@ -15,6 +15,7 @@ public class UsuarioResponse {
 
     private Role roles;
 
+
     public Integer getId() {
         return id;
     }

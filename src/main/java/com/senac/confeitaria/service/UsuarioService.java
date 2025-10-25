@@ -1,12 +1,18 @@
 package com.senac.confeitaria.service;
 
 
+import com.senac.confeitaria.config.SecurityConfiguration;
+import com.senac.confeitaria.dto.LoginUserDto;
+import com.senac.confeitaria.dto.RecoveryJwtTokenDto;
 import com.senac.confeitaria.dto.request.UsuarioRequest;
 import com.senac.confeitaria.dto.response.UsuarioResponse;
 import com.senac.confeitaria.entity.Role;
 import com.senac.confeitaria.entity.RoleName;
 import com.senac.confeitaria.entity.Usuario;
 import com.senac.confeitaria.repository.UsuarioRepository;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -16,10 +22,17 @@ public class UsuarioService {
 
     private final UsuarioRepository usuarioRepository;
     private final RoleService roleService;
+    private final SecurityConfiguration securityConfiguration;
+    private final JwtTokenService jwtTokenService;
+    private final AuthenticationManager authenticationManager;
 
-    public UsuarioService(UsuarioRepository usuarioRepository,RoleService roleService){
+    public UsuarioService(UsuarioRepository usuarioRepository,RoleService roleService, SecurityConfiguration securityConfiguration,
+                          JwtTokenService jwtTokenService,AuthenticationManager authenticationManager){
         this.usuarioRepository = usuarioRepository;
         this.roleService = roleService;
+        this.securityConfiguration = securityConfiguration;
+        this.jwtTokenService = jwtTokenService;
+        this.authenticationManager = authenticationManager;
 
     }
 
@@ -52,11 +65,23 @@ public class UsuarioService {
         usuarioResponse.setLogin(usuarioTemp.getLogin());
         usuarioResponse.setSenha(usuarioTemp.getSenha());
         usuarioResponse.setStatus(usuarioTemp.getStatus());
-        usuarioResponse.setRole((Role) usuarioTemp.getRoles());
+        usuarioResponse.setRole(usuarioTemp.getRoles().getFirst());
 
 
         return usuarioResponse;
 
+    }
+
+    public RecoveryJwtTokenDto autenticarUsuario(LoginUserDto loginUserDto) {
+
+        UsernamePasswordAuthenticationToken usernamePasswordAuthenticationToken =
+                new UsernamePasswordAuthenticationToken(loginUserDto.login(), loginUserDto.senha());
+
+        Authentication authentication = authenticationManager.authenticate(usernamePasswordAuthenticationToken);
+
+        UserDetailsImpl userDetails = (UserDetailsImpl) authentication.getPrincipal();
+
+        return new RecoveryJwtTokenDto(jwtTokenService.generateToken(userDetails));
     }
 
 

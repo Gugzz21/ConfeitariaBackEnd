@@ -19,7 +19,7 @@ public class IngredienteController {
         this.ingredienteService = ingredienteService;
     }
 
-    @GetMapping("/listarTodos")
+    @GetMapping("/listar")
     public ResponseEntity<List<Ingrediente>> listarTodosIngredientes(){
         return  ResponseEntity.ok(ingredienteService.listarIngredientes());
     }
