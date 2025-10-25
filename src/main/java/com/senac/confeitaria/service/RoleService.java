@@ -15,6 +15,6 @@ public class RoleService {
     }
 
     public Role getRolesByName(RoleName roleName){
-        return roleRepository.findByNome(roleName).orElse(null);
+        return roleRepository.findByName(roleName).orElse(null);
     }
 }

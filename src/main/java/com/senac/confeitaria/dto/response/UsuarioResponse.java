@@ -1,5 +1,8 @@
 package com.senac.confeitaria.dto.response;
 
+import com.senac.confeitaria.entity.Role;
+import com.senac.confeitaria.entity.RoleName;
+
 public class UsuarioResponse {
 
     private Integer id;
@@ -9,6 +12,8 @@ public class UsuarioResponse {
     private String senha;
 
     private Integer status;
+
+    private Role roles;
 
     public Integer getId() {
         return id;
@@ -40,5 +45,13 @@ public class UsuarioResponse {
 
     public void setStatus(Integer status) {
         this.status = status;
+    }
+
+    public Role getRole() {
+        return roles;
+    }
+
+    public void setRole(Role role) {
+        this.roles = role;
     }
 }
